@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Pitch demo: keep it out of search results so it is never mistaken for inspace.co.in. Remove at launch. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#141210" />
+    <title>Inspace · Plywood, Veneers & Hardware · Haldwani</title>
+    <meta name="description" content="Walk through a home finished with Inspace plywood, veneers, laminates, flooring and hardware. Showroom in Haldwani, Uttarakhand." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Stage 1 of the loading sequence: paints before any JS. */
+      html, body { margin: 0; background: #141210; }
+      #poster {
+        position: fixed; inset: 0; z-index: 90; display: grid; place-items: center;
+        background: linear-gradient(#141210 55%, #1d1714);
+        color: #efeae2; font: italic 400 clamp(40px, 9vw, 120px)/1 'Cormorant Garamond', 'Times New Roman', serif;
+        letter-spacing: 0.04em; transition: opacity 0.6s ease;
+      }
+      #poster.gone { opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="poster" aria-hidden="true">Inspace</div>
+    <div id="root"></div>
+    <noscript><p style="padding:24px;font-family:Georgia,serif;color:#efeae2">This site needs JavaScript for the 3D home. <a href="/catalogue/" style="color:#d4ac74">Open the plain catalogue</a>.</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
