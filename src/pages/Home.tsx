@@ -6,6 +6,7 @@ import { scrollToStop } from '../lib/scroll';
 import { useUI } from '../lib/store';
 import { applyFinish } from '../scene/materials';
 import { useTourScroll } from '../lib/scroll';
+import { useInView } from '../lib/inView';
 import { Scene } from '../scene/Scene';
 import { CategoryRail } from '../sections/CategoryRail';
 import { HardwareWall } from '../sections/HardwareWall';
@@ -48,6 +49,7 @@ function NoThreeD() {
 export default function Home() {
   const tourRef = useRef<HTMLElement>(null);
   useTourScroll(tourRef);
+  const tourLive = useInView(tourRef, '100px');
   const [params] = useSearchParams();
   const ready = useUI((s) => s.ready);
 
@@ -78,7 +80,7 @@ export default function Home() {
         <div className="stage">
           {webgl ? (
             <ErrorBoundary fallback={<NoThreeD />}>
-              <Scene />
+              <Scene live={tourLive} />
             </ErrorBoundary>
           ) : (
             <NoThreeD />

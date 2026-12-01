@@ -1,4 +1,5 @@
-import { Environment, Lightformer } from '@react-three/drei';
+import { Environment, Lightformer, PerformanceMonitor } from '@react-three/drei';
+import { useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { AgXToneMapping } from 'three';
 import { useUI } from '../lib/store';
@@ -12,14 +13,19 @@ import { Snapshot } from './Snapshot';
 
 const BG = '#16120f';
 
-export function Scene() {
+/** `live` false pauses rendering (the tour is scrolled out of view), so the sections below scroll smoothly. */
+export function Scene({ live = true }: { live?: boolean }) {
   const compact = useUI((s) => isCompact(s.vclass));
+  const top = compact ? 1.5 : 2;
+  // Drop resolution on devices that can't hold the frame rate, raise it again when they can.
+  const [dpr, setDpr] = useState(top);
   const setSceneOk = useUI((s) => s.setSceneOk);
   return (
     <Canvas
       className="scene"
       shadows="percentage"
-      dpr={[1, compact ? 1.5 : 2]}
+      dpr={dpr}
+      frameloop={live ? 'always' : 'never'}
       camera={{ position: [0, 30, 0.5], fov: 40, near: 0.05, far: 200 }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       onCreated={(state) => {
@@ -30,6 +36,7 @@ export function Scene() {
         requestAnimationFrame(setSceneOk);
       }}
     >
+      <PerformanceMonitor flipflops={3} onDecline={() => setDpr(1)} onIncline={() => setDpr(top)} onFallback={() => setDpr(1)} />
       <color attach="background" args={[BG]} />
       <fog attach="fog" args={[BG, 32, 80]} />
 

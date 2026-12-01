@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react';
 import { MathUtils, Object3D, Vector3, type DirectionalLight, type HemisphereLight, type SpotLight } from 'three';
 import { STOPS } from '../data/tour';
 import { tour, useUI } from '../lib/store';
+import { isCompact } from '../lib/viewport';
 
 const DETAIL = STOPS.map((s, i) => ({ s, i })).filter(({ s }) => s.kind === 'detail');
 
@@ -11,6 +12,7 @@ const DETAIL = STOPS.map((s, i) => ({ s, i })).filter(({ s }) => s.kind === 'det
  * light picks out the product, like a showroom display.
  */
 export function Lights() {
+  const compact = useUI((s) => isCompact(s.vclass));
   const hemi = useRef<HemisphereLight>(null);
   const sun = useRef<DirectionalLight>(null);
   const spot = useRef<SpotLight>(null);
@@ -49,7 +51,7 @@ export function Lights() {
         intensity={2.2}
         color="#ffb27a"
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={compact ? [1024, 1024] : [2048, 2048]}
         shadow-bias={-0.0004}
         shadow-camera-left={-14}
         shadow-camera-right={14}
